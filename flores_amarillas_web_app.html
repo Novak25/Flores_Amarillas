@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins&display=swap" rel="stylesheet">  
+
+  <title>Para Cristaly 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: none;
+      overflow: hidden;
+    }
+
+    /* Fondo con imagen */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(to right, rgba(253,251,251,0.7), rgba(235,237,238,0.7)),
+        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946') no-repeat center center/cover;
+      z-index: -1;
+    }
+
+    .screen {
+      position: absolute;
+      width: 100%;
+      min-height: 100vh; /* FIX móvil */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+      transition: opacity 1s ease;
+    }
+
+    #screen2 {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: clamp(14px, 3vw, 18px);
+      border: none;
+      border-radius: 25px;
+      background: #ffd54f;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffca28;
+    }
+
+    /* Flores */
+    .flower {
+      position: absolute;
+      width: clamp(20px, 6vw, 50px);
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(100px) rotate(360deg);
+        opacity: 0.8;
+      }
+    }
+
+    .message {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      line-height: 1.6;
+      max-width: 90%;
+    }
+
+    /* Ajustes específicos para móviles */
+    @media (max-width: 600px) {
+      .screen {
+        padding: 15px;
+      }
+
+      button {
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Pantalla 1 -->
+  <div id="screen1" class="screen">
+    <h1>💛 Tengo algo especial para ti 💛</h1>
+    <button onclick="mostrarSorpresa()">Descubrir</button>
+  </div>
+
+  <!-- Pantalla 2 -->
+  <div id="screen2" class="screen">
+    <h1>🌼 Para ti 🌼</h1>
+    <div class="message">
+      Eres como estas flores amarillas... <br>
+      Iluminas todo a tu alrededor, llenas el mundo de alegría y haces que los días sean más bonitos. <br>
+      Gracias por existir 💛
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="music" loop>
+    <source src="audio1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function mostrarSorpresa() {
+      document.getElementById("screen1").style.opacity = "0";
+      document.getElementById("screen2").style.opacity = "1";
+      document.getElementById("screen2").style.pointerEvents = "auto";
+
+      document.getElementById("music").play();
+
+      generarFlores();
+    }
+
+    function generarFlores() {
+      for (let i = 0; i < 30; i++) {
+        let flor = document.createElement("img");
+        flor.src = "flor2.png";
+        flor.classList.add("flower");
+
+        flor.style.left = Math.random() * 100 + "vw";
+        flor.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+        document.body.appendChild(flor);
+      }
+    }
+  </script>
+
+</body>
+</html>
